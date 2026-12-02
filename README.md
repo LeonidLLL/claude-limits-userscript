@@ -24,6 +24,35 @@ Files: `hook.js` (page world: copies `/usage` responses, never fetches),
 `parse.js` (pure parser, shared with tests), `widget.js` (UI, `chrome.storage.local`).
 Tests: `node test/parse-ext.test.js`.
 
+## Windows tray (optional, v33)
+
+The 5-hour window percent as a number in the system tray, coloured by severity.
+Click: panel styled like the widget. Right-click: Refresh (opens the Usage page) / Exit.
+
+```
+Chrome (Usage page) -> extension -> native messaging -> tray/host.py
+  -> %LOCALAPPDATA%\ClaudeLimits\usage.json -> tray/tray.pyw
+```
+
+- No network anywhere in `tray/` (stdlib + pystray + Pillow + tkinter; no socket/http imports).
+- `host.py` is started by Chrome for one message and exits. Only the extension ID
+  `dkekpgdmknagdgafbljhaicdpnoeohjc` may start it (`allowed_origins`).
+  It keeps whitelisted fields only (percent, reset time, severity, spend) — no raw
+  response, no email, no org id.
+- Install touches only your profile: one HKCU registry key, a Startup shortcut,
+  `tray/host.bat` + host manifest (generated, git-ignored), `%LOCALAPPDATA%\ClaudeLimits`.
+
+Install (Python 3.13 from python.org):
+
+```powershell
+cd tray
+py -3.13 -m pip install --require-hashes -r requirements.txt
+py -3.13 install.py
+```
+
+Then reload the extension in `chrome://extensions` and open the Usage page once.
+Remove: `py -3.13 install.py --uninstall`.
+
 ---
 
 ## Legacy userscript (v31.2)

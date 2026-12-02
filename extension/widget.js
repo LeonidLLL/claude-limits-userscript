@@ -83,6 +83,8 @@
     chrome.storage.local.set({ data: m.data, t });
     render();
   });
+  // Tell hook.js we're listening: it replays a capture that landed before this point.
+  window.postMessage({ source: 'claude-limits/ready' }, ORIGIN);
 
   chrome.storage.onChanged.addListener((ch, area) => {
     if (area !== 'local') return;

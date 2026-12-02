@@ -1,27 +1,54 @@
 {
   "manifest_version": 3,
   "name": "Claude Limits",
-  "version": "32.0",
-  "description": "Passive Claude usage widget on claude.ai. Reads only the /usage response the page itself requests; sends no requests of its own.",
+  "version": "33.0",
+  "description": "Passive Claude usage widget on claude.ai with an optional Windows tray. Reads only the /usage response the page itself requests; sends no requests of its own.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAusY0idS8NiPRLU514Mt9326gp7HZGksvpOwdyAowXrYjmbuEt+yL+Hid6rJ2ISa+e19avKVmYdPM9oN7kMMIXX6QL4Qjy3MSTVv9Q0Stjf7EUau/1E2F5hxnxjW7v0M5nmk9t1ea3IO/iRDNOR1Sgsr8lZNr61g6igZVWWxY85Gd5AQkPHa5oOni3kbYFHE41trOeEzaMQcg3T4RQ9NBi/RqFZurIuH4G8PJaMA6Z+rB6JPvMiHXaKRKE6lx0uXtApjEdCs69KcWSoZKorxReqNKT6rnI3DJoQ1h7Q9NEzV6g1j3dHyV5oNY21x0GHny4jFy1Xh6jpNrgHnaJRdGfwIDAQAB",
-  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
-  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["https://claude.ai/*"],
-      "js": ["hook.js"],
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
       "world": "MAIN",
       "run_at": "document_start",
       "all_frames": false
     },
     {
-      "matches": ["https://claude.ai/*"],
-      "js": ["parse.js", "widget.js"],
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "parse.js",
+        "widget.js"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
   ],
   "web_accessible_resources": [
-    { "resources": ["icons/icon-32.png"], "matches": ["https://claude.ai/*"] }
+    {
+      "resources": [
+        "icons/icon-32.png"
+      ],
+      "matches": [
+        "https://claude.ai/*"
+      ]
+    }
   ]
 }

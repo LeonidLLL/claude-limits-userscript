@@ -3,3 +3,6 @@ docs/TZ-*.md
 *.local.md
 .env
 notes/
+tray/host.bat
+tray/com.lisin.claude_limits.json
+__pycache__/
