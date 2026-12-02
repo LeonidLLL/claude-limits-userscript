@@ -1,5 +1,34 @@
 # Claude Limits
 
+> **Since v32 this is a Chrome extension (`extension/`), passive only.**
+> It sends no requests of its own: it reads the copy of the `/usage` response that
+> claude.ai itself requests when you open the Usage page, and shows it in a widget.
+> "Refresh" (↻) just opens or reloads `claude.ai/settings/usage`.
+> No timer polling, no sync, no Worker, no tokens, no cookies read.
+> The Tampermonkey userscript `claude-limits.user.js` (v31.2) is kept as legacy and is
+> no longer maintained: it polled `/usage` every 60 s, which counts as automated access.
+
+## Install the extension (Chrome)
+
+1. `chrome://extensions` → turn on **Developer mode** (top right).
+2. **Load unpacked** → pick the `extension` folder of this repo.
+3. Open `https://claude.ai/settings/usage` once — the badge fills in.
+
+Update: `git pull`, then the ↻ reload icon on the extension card in `chrome://extensions`.
+
+Permissions: `storage` only; content scripts run on `https://claude.ai/*` only.
+The extension ID is fixed by the `key` in `manifest.json`
+(`dkekpgdmknagdgafbljhaicdpnoeohjc`), needed later for the tray bridge.
+
+Files: `hook.js` (page world: copies `/usage` responses, never fetches),
+`parse.js` (pure parser, shared with tests), `widget.js` (UI, `chrome.storage.local`).
+Tests: `node test/parse-ext.test.js`.
+
+---
+
+## Legacy userscript (v31.2)
+
+
 A Tampermonkey userscript that shows your Claude usage limits at a glance, without
 opening the Usage page. It answers one question: *can I send this message now, and
 what will it cost.* No forecast of "when will I run out" — that question isn't
